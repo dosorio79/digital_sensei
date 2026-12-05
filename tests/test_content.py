@@ -3,7 +3,6 @@ import random
 from backend.digital_sensei.content import build_practice, load_catalog
 from backend.digital_sensei.models import Category
 
-
 TECHNIQUE_LABELS = {"Perna", "Braço", "Quadril", "Imobilização", "Sequência", "Contra-ataque", "Virada"}
 
 
@@ -97,21 +96,13 @@ def test_numbers_mode_asks_for_japanese_number_names() -> None:
 
 def test_words_mode_uses_only_vocabulary_with_vocabulary_options() -> None:
     catalog = load_catalog()
-    vocabulary_meanings = {
-        item.portuguese
-        for item in catalog.items
-        if item.category == Category.vocabulario
-    }
+    vocabulary_meanings = {item.portuguese for item in catalog.items if item.category == Category.vocabulario}
     technique_labels = {
         item.portuguese
         for item in catalog.items
         if item.category in {Category.nage_waza, Category.ne_waza, Category.sequencias, Category.viradas}
     } | TECHNIQUE_LABELS
-    number_names = {
-        item.portuguese
-        for item in catalog.items
-        if item.category == Category.numeros
-    }
+    number_names = {item.portuguese for item in catalog.items if item.category == Category.numeros}
     questions = build_practice("palavras", limit=20, rng=random.Random(3))
 
     assert questions
@@ -125,9 +116,7 @@ def test_words_mode_uses_only_vocabulary_with_vocabulary_options() -> None:
 
 def test_technique_group_questions_have_natural_wording_and_relevant_options() -> None:
     vocabulary_ids = {
-        item.id
-        for item in load_catalog().items
-        if item.category in {Category.vocabulario, Category.numeros}
+        item.id for item in load_catalog().items if item.category in {Category.vocabulario, Category.numeros}
     }
     questions = build_practice("tipos", limit=20, rng=random.Random(4))
 

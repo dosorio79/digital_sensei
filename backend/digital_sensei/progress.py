@@ -72,7 +72,9 @@ def record_attempt(attempt: AttemptIn) -> AttemptOut:
                 created_at.isoformat(),
             ),
         )
-        attempt_id = int(cursor.lastrowid)
+        if cursor.lastrowid is None:
+            raise RuntimeError("failed to create attempt")
+        attempt_id = cursor.lastrowid
 
     return AttemptOut(
         id=attempt_id,
