@@ -114,7 +114,7 @@ def fake_gh(
         "            raise SystemExit(2)\n"
         "        values = dict((key, value) for key, value in fields if key != 'parents[]')\n"
         "        parents = [value for key, value in fields if key == 'parents[]']\n"
-        "        command = ['git', '--git-dir=' + os.environ['GH_TEST_REMOTE'], 'commit-tree', values['tree']]\n"
+        "        command = ['git', '-c', 'user.name=Release Sync Test', '-c', 'user.email=release-sync@example.invalid', '--git-dir=' + os.environ['GH_TEST_REMOTE'], 'commit-tree', values['tree']]\n"
         "        for parent in parents:\n"
         "            command.extend(['-p', parent])\n"
         "        command.extend(['-m', values['message']])\n"
