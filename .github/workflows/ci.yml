@@ -14,6 +14,8 @@ jobs:
   test:
     name: Test
     runs-on: ubuntu-latest
+    env:
+      UV_LOCKED: "true"
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -24,7 +26,14 @@ jobs:
           python-version: "3.11"
 
       - name: Set up uv
-        uses: astral-sh/setup-uv@v5
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: "0.11.19"
+          require-checksums: true
+          enable-cache: auto
+
+      - name: Verify lockfile
+        run: uv lock --check
 
       - name: Set up Node
         uses: actions/setup-node@v4
