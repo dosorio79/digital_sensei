@@ -1,0 +1,10 @@
+# Keep this file empty unless a temporary dependency-audit exception is approved.
+# Add one [[exceptions]] record per exact package/advisory pair:
+#
+# [[exceptions]]
+# package = "package-name"
+# advisory = "GHSA-xxxx-xxxx-xxxx"
+# owner = "maintainer@example.com"
+# rationale = "Why this specific finding cannot be fixed now."
+# expires = "YYYY-MM-DD"
+# removal_condition = "Remove after upgrading package-name to a fixed release."
