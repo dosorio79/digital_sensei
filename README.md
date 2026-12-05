@@ -27,7 +27,13 @@ V1 is quiz and checklist only. It does not use camera, microphone, chat, account
 - Browser read-aloud support for questions, answer options, feedback, and explanations, with a short correct-answer chime.
 - Official sources linked instead of copied, with prominent reference-video actions.
 - Yellow-orange belt color theme and subtle manual cover background.
-- Local-only SQLite progress storage with per-learner reset.
+- SQLite progress records under client-selected `Adulto`/`Criança` labels, with
+  per-label reset. The labels are not accounts or authentication and do not
+  provide private data separation between remote users.
+
+For the current hosting and storage boundary, see [Deployment](docs/deployment.md).
+The free Render deployment uses ephemeral local SQLite storage; progress is
+not confidential or durable and may be lost on restart or redeploy.
 
 ## Project Structure
 

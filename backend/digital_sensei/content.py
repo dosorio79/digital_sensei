@@ -71,11 +71,7 @@ def _meaning_options(item: ContentItem, all_items: list[ContentItem], rng: rando
         return options
 
     candidates = _unique(
-        [
-            other.portuguese
-            for other in all_items
-            if other.category == item.category and other.id != item.id
-        ]
+        [other.portuguese for other in all_items if other.category == item.category and other.id != item.id]
     )
     rng.shuffle(candidates)
     options = [item.portuguese, *candidates[:3]]
@@ -160,11 +156,7 @@ def build_practice(
         source_items = [item for item in all_items if item.category == Category.numeros]
         kinds = [QuestionKind.japanese_to_portuguese]
     elif mode == "tipos":
-        source_items = [
-            item
-            for item in all_items
-            if item.category in TECHNIQUE_CATEGORIES
-        ]
+        source_items = [item for item in all_items if item.category in TECHNIQUE_CATEGORIES]
         kinds = [QuestionKind.category]
     else:
         source_items = all_items
