@@ -4,6 +4,13 @@ All notable changes to Digital Sensei are documented here.
 
 ## [Unreleased]
 
+## [v0.5.0] - 2026-12-14
+
+- Improve glossary grouping and bilingual labels, remove duplicate cards, and add voice selection and preview.
+- Update React and React DOM together to 19.3, TypeScript to 7, and Vitest to 5.
+- Refresh Python and frontend dependencies, including FastAPI and Undici, and use Node.js 24 for builds.
+- Strengthen CI with dependency review, lockfile audits, pinned actions, and container checks.
+
 ## [v0.4.0] - 2026-06-06
 
 ### Added
