@@ -71,7 +71,7 @@ or:
 make api
 ```
 
-Run the frontend in another terminal:
+Run the frontend in another terminal with Node.js 24:
 
 ```bash
 cd frontend
