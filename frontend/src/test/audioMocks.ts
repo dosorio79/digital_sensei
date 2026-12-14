@@ -125,7 +125,7 @@ class MockOscillator {
 
   constructor(private readonly context: MockAudioContext) {}
 
-  connect = vi.fn();
+  connect = vi.fn<() => void>();
   start = vi.fn((startTime: number) => {
     this.startedAt = startTime;
   });
@@ -141,7 +141,7 @@ class MockOscillator {
 
 class MockGain {
   gain = new MockAudioParam();
-  connect = vi.fn();
+  connect = vi.fn<() => void>();
 }
 
 export class MockAudioContext {
